@@ -7,9 +7,10 @@
 	// priority: the picture is the first big thing on screen, so it loads straight away, first
 	// hold: for a video, how long (in milliseconds) to stay on its last frame before playing
 	// again, e.g. so a short animation can be read before it loops. 0 loops straight away.
+	// width, height: a picture's size in pixels, if known, so its space is kept while it loads
 	import { onMount } from 'svelte';
 
-	let { src = '', alt = '', calm = false, priority = false, hold = 0 } = $props();
+	let { src = '', alt = '', calm = false, priority = false, hold = 0, width, height } = $props();
 
 	const url = $derived(src.startsWith('/') ? src : `/tinkerings/${encodeURIComponent(src)}`);
 	const isVideo = $derived(/\.(mp4|webm)$/i.test(src));
@@ -48,7 +49,7 @@
 		aria-label={alt || undefined}
 	></video>
 {:else}
-	<img src={url} {alt} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
+	<img src={url} {alt} {width} {height} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
 {/if}
 
 <style>

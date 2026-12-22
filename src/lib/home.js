@@ -62,10 +62,42 @@ export const story = [
 				heading: 'I enjoy drawing type, people and stories.',
 				// Loose pictures rather than project cards, so this reads as a flavour of the
 				// drawing rather than another case study. Add more as they're drawn.
+				// They're fanned out across the page, overlapping a little. For each one:
+				// w, h: the picture's size in pixels, so its space is kept while it loads
+				// tilt: how far it leans, in degrees (minus leans left)
+				// grow: how much of the row's width it takes, compared with the others
 				images: [
 					{
 						src: 'the-walking-club.jpg',
+						w: 900,
+						h: 1200,
+						tilt: -3,
+						grow: 0.75,
 						alt: 'Sketchnote, The Walking Club: three friends stand arms folded while one explains something, the other two thinking “What is she even saying?” and “I zoned out 10 mins ago”. 8K steps everyday!'
+					},
+					{
+						src: 'overstimulated.jpg',
+						w: 860,
+						h: 1075,
+						tilt: 2,
+						grow: 0.8,
+						alt: 'Hot pink poster, Overstimulated @ Instagram-famous food shop: two women with spoons peer over a huge bowl of dumpling soup. “We are just two women standing in front of soup asking it to be worth it.”'
+					},
+					{
+						src: 'carrot-halwa-parfait.jpg',
+						w: 960,
+						h: 760,
+						tilt: -2,
+						grow: 0.98,
+						alt: 'Painted carrot halwa parfait seen from above, with hand-lettered labels: carrot gel, cardamom Chantilly cream and rough puff crumbs.'
+					},
+					{
+						src: 'cycle-negotiating.jpg',
+						w: 826,
+						h: 1100,
+						tilt: 3,
+						grow: 0.75,
+						alt: 'Poster, Cycle Negotiating Champions 2026: three friends stand with hire cycles numbered 12, 26 and 156.'
 					}
 				]
 			}

@@ -64,8 +64,13 @@
 						     give an idea of the work -->
 						<ul class="sketches">
 							{#each section.images as picture, n (n)}
-								<li use:reveal={0.1}>
-									<Media src={picture.src ?? ''} alt={picture.alt ?? ''} />
+								<li use:reveal={0.1} style="--t: {picture.tilt ?? 0}deg; --grow: {picture.grow ?? 1}">
+									<Media
+										src={picture.src ?? ''}
+										alt={picture.alt ?? ''}
+										width={picture.w}
+										height={picture.h}
+									/>
 								</li>
 							{/each}
 						</ul>
@@ -168,48 +173,59 @@
 		list-style: none;
 	}
 
-	/* A flavour of the drawing: the pictures in a row, each pinned up at its own small angle
-	   so they read as sheets laid on the page rather than another row of cards */
+	/* A flavour of the drawing: the pictures fanned out in one row, each leaning at its own
+	   angle (--t) and tucked a little under the one before, like sheets laid on a table.
+	   The row stays inside the reading column, the same width as the cards above. */
 	.sketches {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		gap: 1.25rem;
-		margin: 0.5rem 0 0;
-		padding: 0;
+		align-items: center;
+		margin: 1rem 0 0;
+		padding: 12px 0;
 		list-style: none;
 	}
 
-	/* They share a height and keep their own shapes, so a tall sheet and a wide one sit
-	   together without either being cropped */
+	/* Each takes a share of the row (--grow) and keeps its own shape, so nothing is cropped.
+	   `rotate`, not `transform`, so the lean doesn't fight the fade-in's slide up. */
 	.sketches li {
-		height: clamp(14rem, 24vw, 21rem);
-		border: 1px solid var(--line);
-		background: var(--paper);
+		flex: var(--grow) 1 0;
+		min-width: 0;
+		margin-left: -2.5%; /* about a tenth of a drawing */
+		rotate: var(--t);
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-touch-callout: none;
 	}
 
-	.sketches li:nth-child(3n + 1) {
-		rotate: -1.5deg;
-	}
-
-	.sketches li:nth-child(3n + 2) {
-		rotate: 0.75deg;
-	}
-
-	.sketches li:nth-child(3n) {
-		rotate: -0.5deg;
+	.sketches li:first-child {
+		margin-left: 0;
 	}
 
 	.sketches li :global(img),
-	.sketches li :global(video) {
-		width: auto;
-		height: 100%;
+	.sketches li :global(.placeholder) {
+		pointer-events: none;
+		border-radius: 12px;
+		box-shadow:
+			0 1px 2px rgb(65 60 60 / 0.1),
+			0 8px 22px rgb(65 60 60 / 0.13);
+		transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 	}
 
-	/* An empty slot keeps the 4:3 box Media gives it */
-	.sketches li :global(.placeholder) {
-		width: auto;
-		height: 100%;
+	/* Point at one and it comes to the front, lifts and straightens up */
+	@media (hover: hover) {
+		.sketches li:hover {
+			position: relative;
+			z-index: 2;
+		}
+
+		.sketches li:hover :global(img) {
+			transform: translateY(-6px) rotate(calc(var(--t) * -1));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sketches li :global(img) {
+			transition: none;
+		}
 	}
 
 	/* The ending: the TL;DR line at 48px, the open-to-work line, then the two buttons */
@@ -277,10 +293,19 @@
 			gap: 2rem;
 		}
 
-		/* The pictures shrink rather than filling the width: they're a glance, not the main
-		   thing on the page */
-		.sketches li {
-			height: clamp(11rem, 38vw, 15rem);
+		/* Phones: the drawings two to a row, inside the column, each pair overlapping a little */
+		.sketches {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 14px 0;
+		}
+
+		.sketches li:nth-child(odd) {
+			margin: 0 -5% 0 0;
+		}
+
+		.sketches li:nth-child(even) {
+			margin: 0 0 0 -5%;
 		}
 
 		.tldr {
