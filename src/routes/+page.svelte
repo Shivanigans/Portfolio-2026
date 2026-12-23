@@ -53,7 +53,7 @@
 	{#each data.parts as part}
 		<div class="part">
 			{#each part.sections as section, i (section.slug)}
-				<section class="topic" aria-labelledby="topic-{section.slug}">
+				<section class="topic" class:labelled={i === 0 && part.note} aria-labelledby="topic-{section.slug}">
 					<!-- The part's own line, once, just above its first heading -->
 					<!-- A part may have no line of its own, and then nothing goes here -->
 					{#if i === 0 && part.note}<p class="story-line" use:reveal>{part.note}</p>{/if}
@@ -98,7 +98,7 @@
 		     (src/lib/StoryTooltip.svelte). On phones and tablets it's just the word. -->
 		<h2 class="tldr" id="multitudes">
 			TL;DR, I contain <span class="story-desktop"
-				><StoryTooltip word="multitudes" steps={['fortitude,', 'gratitude,', 'attitude', 'and vicissitude.']} /></span
+				><StoryTooltip word="multitudes" steps={['isn’t', 'this', 'fun?!']} /></span
 			><span class="story-plain">multitudes</span>.
 		</h2>
 		<p>I’m open to full-time and freelance work. Get in touch if you’d like to collaborate!</p>
@@ -146,8 +146,14 @@
 		margin-top: 4rem;
 	}
 
-	.part + .part > .topic:first-child {
+	.part + .part > .topic:first-child:not(.labelled) {
 		margin-top: 7rem;
+	}
+
+	/* A section that opens with a label ("Currently, I'm", "Previously, I helped"):
+	   104px above the label */
+	.topic.labelled {
+		margin-top: 104px;
 	}
 
 	h2 {
@@ -155,11 +161,15 @@
 		text-wrap: balance;
 	}
 
-	/* The line that opens each part of the story ("Currently, I'm"): small, deep pink,
-	   Paper Mono, sitting just above the first heading of that part */
+	/* The label that opens each part of the story ("Currently, I'm"): deep pink Paper Mono at
+	   15px, in capitals, with a 1px line under it across the column, 16px below the words.
+	   28px from the line to the heading (headings have no space above them). */
 	.story-line {
-		margin: 0 0 0.5rem;
-		font-size: var(--type-label);
+		margin: 0 0 28px;
+		padding-bottom: 16px;
+		border-bottom: 1px solid #d9d5d0;
+		font-size: var(--type-footer);
+		text-transform: uppercase;
 		color: var(--pink-deep);
 	}
 
