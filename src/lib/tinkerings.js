@@ -139,6 +139,20 @@ export const tinkerings = [
 		}
 	},
 	{
+		id: 'revisual-carousels',
+		title: 'Comics and carousels',
+		note: 'Revisual Labs',
+		description: 'Designing comics and carousels for Revisual Labs’ socials.',
+		tags: ['Illustration'],
+		media: '/projects/revisual-carousels/thumbnail.png', // three carousel covers on red, shown whole
+		// The picture's description. Rows on the Projects page hide their picture from screen
+		// readers (the name beside it is the link), so this is kept here for anywhere that shows it.
+		thumbAlt:
+			'Covers of three Revisual Labs carousels on red: Moments of Bonding, Our Year in Numbers and The Expert Exchange',
+		// Its own page, /projects/revisual-carousels, built by hand like the booth page.
+		caseStudy: { own: true }
+	},
+	{
 		id: 'walks-from-life',
 		title: 'Walks from life',
 		tags: ['Creative coding', 'Data viz'],

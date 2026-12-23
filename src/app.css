@@ -29,6 +29,15 @@
 	font-display: swap;
 }
 
+/* ExtraBold, for the peach carousel titles on /projects/revisual-carousels. Latin letters only,
+   cut from the Google Fonts file at weight 800. It only downloads on pages that use it. */
+@font-face {
+	font-family: 'National Park';
+	src: url('/fonts/NationalPark-ExtraBold.woff2') format('woff2');
+	font-weight: 800;
+	font-display: swap;
+}
+
 @font-face {
 	font-family: 'Paper Mono';
 	src: url('/fonts/PaperMono-Regular.woff2') format('woff2');
