@@ -27,7 +27,7 @@
       format: 'carousel',
       text: 'The 2024 year-in-numbers campaign for Revisual Labs.',
       link: 'https://www.instagram.com/p/DEXVRYModQ8/',
-      size: [1034, 1296],
+      size: [1080, 1350],
       slides: [
         ['numbers-1.webp', 'Cover: 2024, our year in numbers, inside a dial with lines bursting outwards.'],
         ['numbers-2.webp', 'Types of products crafted for clients: 1 physical installation, 2 discovery, 2 publication and report design, 2 charts and infographics, 4 dashboards, 6 interactive stories.'],
