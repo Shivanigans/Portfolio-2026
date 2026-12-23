@@ -2,7 +2,7 @@
 	// The CEEW data illustrations case study, /projects/ceew-data-illustrations.
 	//
 	// Built by hand like /projects/revisual-booth, but in the site's own fonts and colours,
-	// with the shared case study template's headings, back link and links.
+	// with the shared case study template's headings and links.
 	//
 	// Context, My role and the thank you note are real text. Every picture is shown exactly as
 	// it was made, words and all, from static/projects/ceew-data-illustrations, numbered in page order.
@@ -24,8 +24,6 @@
 </svelte:head>
 
 <article>
-	<a class="back" href="/projects"><Arrow dir="left" /> Projects</a>
-
 	<h1>Data illustrations for CEEW</h1>
 
 	<img
@@ -119,17 +117,8 @@
 <ToTop screens={2} />
 
 <style>
-	/* "← Projects", the headings, the text and the links match the shared case study template
+	/* The headings, the text and the links match the shared case study template
 	   (src/routes/projects/[id]/+page.svelte) */
-	.back {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4em;
-		margin-bottom: 1.25rem;
-		font-size: var(--type-meta);
-		color: var(--pink-deep);
-		text-decoration: none;
-	}
 
 	h1 {
 		margin-bottom: 1.5rem;

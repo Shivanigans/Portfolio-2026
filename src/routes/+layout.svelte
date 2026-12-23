@@ -10,6 +10,7 @@
 	import BouncingLogo from '$lib/components/BouncingLogo.svelte';
 	import LogoFace from '$lib/components/LogoFace.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
+	import BackToProjects from '$lib/components/BackToProjects.svelte';
 	import { resumeLink } from '$lib/links.js';
 	import { logoImage, logoStar, awesomeImage } from '$lib/stickers.js';
 	import { popup } from '$lib/popup.svelte.js';
@@ -33,6 +34,9 @@
 	// The star only spins on the home page
 	const spinning = $derived(!page.error && page.url.pathname === '/');
 	let logoSpot = $state();
+
+	// Project pages (/projects/walks-from-life and the like) end with "← Back to projects"
+	const projectPage = $derived(!page.error && page.url.pathname.startsWith('/projects/'));
 
 	// Tinkering is a canvas that fills the screen
 	const canvas = $derived(!page.error && page.url.pathname === '/tinkering');
@@ -157,6 +161,9 @@
 	{:else}
 		<main class="sheet" class:barred={footer === 'bar'} class:wide={!page.error && page.url.pathname === '/projects'}>
 			{@render children()}
+			{#if projectPage}
+				<BackToProjects />
+			{/if}
 			{#if footer !== 'bar'}
 				<SiteFooter variant={footer} />
 			{/if}

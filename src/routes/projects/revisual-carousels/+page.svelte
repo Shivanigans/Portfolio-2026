@@ -1,9 +1,8 @@
 <script>
   // The Revisual Labs comics and carousels page, /projects/revisual-carousels.
-  // It uses the site's own fonts, colours, title and "← Projects" link, to match
+  // It uses the site's own fonts, colours and title, to match
   // /projects/ceew-wrapped. The site's menu and footer come from src/routes/+layout.svelte.
   import { onMount } from 'svelte';
-  import Arrow from '$lib/components/Arrow.svelte';
 
   // To change text, links or slides, edit this list.
   // Slides live in static/projects/revisual-carousels/
@@ -109,7 +108,6 @@
 
 <article class="rvl" bind:this={page}>
   <div class="column">
-    <a class="back" href="/projects"><Arrow dir="left" /> Projects</a>
     <h1>Comics and carousels</h1>
     <p class="intro">Selected comics and carousels I developed during my stint with Revisual Labs for their socials.</p>
   </div>
@@ -144,21 +142,11 @@
      site's own fonts and colours from src/app.css. Only the peach is this page's own. */
   .rvl {
     --peach: #f86c69; /* the carousel titles */
-    padding-bottom: 84px; /* the room the last stack used to have above the footer (60px + 24px) */
   }
   p { margin: 0; }
   .intro { max-width: 60ch; }
 
-  /* "← Projects" and the title match /projects/ceew-wrapped */
-  .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    margin-bottom: 1.25rem;
-    font-size: var(--type-meta);
-    color: var(--pink-deep);
-    text-decoration: none;
-  }
+  /* The title matches /projects/ceew-wrapped */
   h1 { margin-bottom: 1.5rem; }
 
   /* The words, in Paper Mono Medium, like the captions on /projects/ceew-wrapped */
@@ -232,7 +220,6 @@
     /* Out to the window's edges (the column has 24px each side), and anything past them is cut
        off, so a side slide never makes the page scroll sideways */
     .deck { --w: 68vw; width: calc(100% + 48px); margin: 44px -24px 0; overflow-x: clip; pointer-events: auto; }
-    .rvl { padding-bottom: 68px; } /* the room the last stack used to have above the footer here (44px + 24px) */
     section { margin-top: 80px; }
     section + section { margin-top: 128px; }
     /* No "|": the link goes on its own line under the title */

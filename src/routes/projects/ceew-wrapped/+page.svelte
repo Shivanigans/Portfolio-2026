@@ -9,7 +9,6 @@
 	// through a window (see .window below) that leaves that strip out, and the caption is real
 	// text underneath instead. The videos use Media, so they play silently on a loop and stay
 	// still on their first frame for people who have asked their device for less motion.
-	import Arrow from '$lib/components/Arrow.svelte';
 	import ToTop from '$lib/components/ToTop.svelte';
 	import Media from '$lib/components/Media.svelte';
 	import { poojilLink } from '$lib/links.js';
@@ -47,8 +46,6 @@
 </svelte:head>
 
 <article>
-	<a class="back" href="/projects"><Arrow dir="left" /> Projects</a>
-
 	<h1>CEEW Wrapped 2025</h1>
 
 	<div class="slides">
@@ -148,17 +145,8 @@
 <ToTop screens={2} />
 
 <style>
-	/* "← Projects", the text and the links match /projects/ceew-data-illustrations and the
+	/* The text and the links match /projects/ceew-data-illustrations and the
 	   shared case study template (src/routes/projects/[id]/+page.svelte) */
-	.back {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4em;
-		margin-bottom: 1.25rem;
-		font-size: var(--type-meta);
-		color: var(--pink-deep);
-		text-decoration: none;
-	}
 
 	h1 {
 		margin-bottom: 1.5rem;

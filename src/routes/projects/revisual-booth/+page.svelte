@@ -11,7 +11,6 @@
 	//
 	// The sections run edge to edge of the page column: .study cancels the column's side
 	// padding with a negative margin, and each section puts its own padding back.
-	import Arrow from '$lib/components/Arrow.svelte';
 	import ToTop from '$lib/components/ToTop.svelte';
 
 	const base = '/projects/revisual-booth';
@@ -79,8 +78,6 @@
 		content="Print, play and a little bit of data for Revisual Labs’ booth at VizChitra 2025."
 	/>
 </svelte:head>
-
-<a class="back" href="/projects"><Arrow dir="left" /> Projects</a>
 
 <article class="study">
 	<!-- 1. Hero: the title on the left, the three-quarter booth render bleeding off the right -->
@@ -301,15 +298,6 @@
 		line-height: 1.45;
 	}
 
-	.back {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4em;
-		margin-bottom: 2rem;
-		font-size: var(--type-label);
-		color: var(--pink-deep);
-		text-decoration: none;
-	}
 
 	/* The dark half and the light half */
 	.dark {

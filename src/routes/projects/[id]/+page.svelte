@@ -1,5 +1,5 @@
 <script>
-	// A project's case study: back to Projects, the title and its line, the details between two
+	// A project's case study: the title and its line, the details between two
 	// lines, then the parts (headings, text, pictures two by two), its links, and the next project.
 	// Everything here comes from the project's caseStudy in src/lib/tinkerings.js.
 	import Arrow from '$lib/components/Arrow.svelte';
@@ -32,8 +32,6 @@
 </svelte:head>
 
 <article>
-	<a class="back" href="/projects"><Arrow dir="left" /> Projects</a>
-
 	<h1><Title text={data.project.title} /></h1>
 	{#if study.intro}<p class="intro">{study.intro}</p>{/if}
 
@@ -95,16 +93,6 @@
 <ToTop screens={2} />
 
 <style>
-	/* "← Projects": deep pink, small */
-	.back {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4em;
-		margin-bottom: 1.25rem;
-		font-size: var(--type-meta);
-		color: var(--pink-deep);
-		text-decoration: none;
-	}
 
 	h1 {
 		margin-bottom: 1rem;
