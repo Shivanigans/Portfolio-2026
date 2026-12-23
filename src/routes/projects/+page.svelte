@@ -140,15 +140,23 @@
 		outline-offset: 3px;
 	}
 
-	/* One project to a row: 64px below the filters, so they read as separate from the work,
-	   then 48px between one project and the next */
+	/* One project to a row: 64px below the filters, so they read as separate from the work.
+	   Each project has a 1px line across the column at its top (the same line as under
+	   "Currently, I'm" on Home), 32px above the project, and 64px from the bottom of one
+	   project to the next line. A filter takes hidden projects out of the list entirely,
+	   so their lines go with them. */
 	.rows {
 		display: flex;
 		flex-direction: column;
-		gap: 48px;
+		gap: 64px;
 		margin: 64px 0 0;
 		padding: 0;
 		list-style: none;
+	}
+
+	.rows > li {
+		padding-top: 32px;
+		border-top: 1px solid #d9d5d0;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

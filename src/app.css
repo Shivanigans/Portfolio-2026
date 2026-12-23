@@ -162,6 +162,7 @@
 	--bar-space: 160px;
 	--rule: #8a8484; /* the line the tabs sit on, and the outline round the current tab */
 	--column: 41.5rem; /* the reading column */
+	--column-wide: 54rem; /* 864px: the Projects page's column, 100px wider each side */
 	--matrix-margin: clamp(0.75rem, 1.6vw, 1.75rem);
 	--page: 72rem;
 }

@@ -87,11 +87,13 @@
 </div>
 
 <style>
-	/* The two sides: 240px of words, 28px of space, then the picture taking the rest */
+	/* The two sides: words on the left, a 40px gap, then the picture. In the full 864px column
+	   that's 301px of words and a 523px picture; on narrower windows both shrink in that same
+	   proportion. The picture keeps its own shape at any width. */
 	.row {
 		display: grid;
-		grid-template-columns: 240px minmax(0, 1fr);
-		gap: 28px;
+		grid-template-columns: minmax(0, 301fr) minmax(0, 523fr);
+		gap: 40px;
 		align-items: start;
 	}
 
@@ -101,11 +103,11 @@
 		gap: 0.75rem;
 	}
 
-	/* The name: National Park SemiBold at 16px, in capitals */
+	/* The name: National Park ExtraBold (800, set up in src/app.css) at 16px, in capitals */
 	.name {
 		font-family: var(--display);
 		font-size: var(--type-body);
-		font-weight: 600;
+		font-weight: 800;
 		letter-spacing: var(--display-spacing);
 		line-height: 1.25;
 		text-transform: uppercase;

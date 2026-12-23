@@ -155,7 +155,7 @@
 			<SiteFooter variant={phone ? 'table' : 'bar'} />
 		</div>
 	{:else}
-		<main class="sheet" class:barred={footer === 'bar'}>
+		<main class="sheet" class:barred={footer === 'bar'} class:wide={!page.error && page.url.pathname === '/projects'}>
 			{@render children()}
 			{#if footer !== 'bar'}
 				<SiteFooter variant={footer} />
@@ -331,6 +331,13 @@
 		min-width: 0;
 		min-height: calc(100dvh - var(--bar-space));
 		padding: 72px 0 0;
+	}
+
+	/* The Projects page: a wider column, --column-wide (864px), for bigger pictures. It still
+	   shrinks on narrower windows, keeping the same 24px each side. The footer inside it
+	   widens with it; the bar at the top doesn't move. */
+	.sheet.wide {
+		width: min(var(--column-wide), 100% - 48px);
 	}
 
 	/* Tinkering: the canvas fills the whole screen behind everything, a shade lighter than the
