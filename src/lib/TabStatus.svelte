@@ -164,6 +164,13 @@
   }
 
   /* ---------- away state ---------- */
+  /* The grass is laid over the drawing area rather than taking up room in it, so while away
+     the area keeps at least the grass's width (95px). Otherwise, with no tally marks, the
+     grass spills over the words beside it in the slim footer bar. */
+  .away .art {
+    min-width: 95px;
+  }
+
   .away .tally path {
     stroke-dashoffset: -1.2; /* tally sinks out of view */
   }

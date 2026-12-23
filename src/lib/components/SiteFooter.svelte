@@ -145,6 +145,28 @@
 	}
 
 	.bar :global(footer.tab-status .lines) {
+		position: relative;
 		margin: 0;
+	}
+
+	/* Only the sentence showing takes up room, so the status line ends at the bar's right
+	   padding, mirroring the socials on the left. The hidden one (the longer "online" sentence
+	   while away) sits over it, lined up on the right, ready to fade in. */
+	.bar :global(footer.tab-status:not(.away) .line.off),
+	.bar :global(footer.tab-status.away .line.on) {
+		position: absolute;
+		top: 0;
+		right: 0;
+		white-space: nowrap;
+	}
+
+	/* The grass, 40% bigger here than its 95 × 28 in the big footer, with room kept for it */
+	.bar :global(footer.tab-status .grass) {
+		width: 133px;
+		height: 39.2px;
+	}
+
+	.bar :global(footer.tab-status.away .art) {
+		min-width: 133px;
 	}
 </style>
