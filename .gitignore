@@ -1,6 +1,8 @@
 node_modules
 .svelte-kit
 build
+# What the Vercel adapter makes when you build. Vercel makes its own, so it's never committed.
+.vercel
 # Array and MEG Honey font licences: do not publish those font files in a public repo.
 # Junicode, Cormorant Garamond, National Park and Paper Mono are free to share
 # (SIL Open Font License), so they go in.

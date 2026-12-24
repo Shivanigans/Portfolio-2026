@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-static';
+import adapter from '@sveltejs/adapter-vercel';
 import { mdsvex } from 'mdsvex';
 import { numberedItems } from './src/lib/numbered-items.js';
 
@@ -9,9 +9,10 @@ const config = {
 	// numberedItems marks a post's "**1. ...**" items, so they can be spaced out
 	preprocess: [mdsvex({ extensions: ['.md'], remarkPlugins: [numberedItems] })],
 	kit: {
-		// Builds the site as plain static files you can host anywhere
-		// fallback makes a 404.html, so hosts can show your "Page not found" page
-		adapter: adapter({ fallback: '404.html' })
+		// Builds the site for Vercel. Most pages are still made once, as plain files, when you
+		// deploy (see src/routes/+layout.js). The About page is the exception: Vercel remakes it
+		// about once an hour, so new rows in your Google Sheet show up without a redeploy.
+		adapter: adapter()
 	}
 };
 

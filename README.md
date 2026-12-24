@@ -40,6 +40,23 @@ Your first paragraph.
 
 Open `src/posts/sample-post.md` for a cheat sheet of formatting. Delete both placeholder posts when your first real one is ready.
 
+## The "Lately" list on the About page
+
+It shows two things, each with its date:
+
+- **Blog**: your newest post. It updates when you publish a post. Nothing else to do.
+- **Instagram**: the newest row in your Google Sheet. Add a row with `date` (written `2026-12-19`), `line` (the words to show) and `link` (the post's address). It appears on the live site within about an hour, with no redeploy.
+
+If a new row doesn't show:
+
+1. Wait an hour, then refresh. Vercel keeps each copy of the About page for an hour.
+2. Check the date is written `YYYY-MM-DD` and isn't in the future. Rows with other dates are skipped.
+3. Check the link starts with `https://`. If it doesn't, the words show without a link.
+
+If the sheet ever can't be read, the Instagram row hides itself and the rest of the page carries on. The sheet's address is at the top of `src/lib/lately.js`.
+
+`npm run build` stops with an `EPERM ... symlink` error on Windows unless Developer Mode is on (Settings → System → For developers). That's fine: Vercel builds the site itself, and `npm run dev` works either way.
+
 ## Where things live
 
 - `src/posts` your blog posts
@@ -47,3 +64,5 @@ Open `src/posts/sample-post.md` for a cheat sheet of formatting. Delete both pla
 - `src/app.css` colours and fonts (placeholders for now)
 - `src/routes/+layout.svelte` nav, monogram and resume link
 - `src/routes/blog` blog list and post page layouts
+- `src/routes/about` the About page, and `+page.server.js`, which gets "Lately" ready
+- `src/lib/lately.js` reads the Google Sheet and picks the newest items
