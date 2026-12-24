@@ -68,7 +68,14 @@
 // On phones the projects show in one list, in quadrant order, worked out from x and y.
 
 // The tags, in the order the home page and the Projects page show them
-export const tags = ['Product & UX', 'Data viz', 'Illustration', 'UI experiments', 'Creative coding'];
+export const tags = [
+	'Product & UX',
+	'Data viz',
+	'Illustration',
+	'Visual design',
+	'UI experiments',
+	'Creative coding'
+];
 
 // A tag as it appears in a web address, e.g. 'Data viz' becomes 'data-viz' (/projects?tag=data-viz)
 export const tagSlug = (tag) =>
@@ -121,6 +128,19 @@ export const tinkerings = [
 		// Its own page, /projects/ceew-wrapped, built by hand like the booth page.
 		// It links to Behance from the page itself: a behance link here would make its row
 		// open Behance instead of the page.
+		caseStudy: { own: true }
+	},
+	{
+		id: 'bottle-of-explained-water',
+		title: 'Bottle of explained water',
+		note: 'CEEW',
+		description:
+			'A glass bottle that explains the three kinds of water, made as a souvenir for a CEEW book launch.',
+		tags: ['Data viz', 'Visual design'],
+		media: '/projects/bottle-of-explained-water/thumbnail.png',
+		thumbAlt: 'The bottle on a grid, with green, blue and grey blocks falling around it',
+		// Its own page, /projects/bottle-of-explained-water, built by hand like the other CEEW pages.
+		// No x and y, so it stays off the Tinkering matrix.
 		caseStudy: { own: true }
 	},
 	{
